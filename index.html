@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bewerbungsstudio – Bewerbungsunterlagen nach Maß</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --accent: #0f766e;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 34px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      line-height: 1.2;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 660px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .package-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .package-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin: 12px 0 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-paypal {
+      background: #0070ba;
+      color: #ffffff;
+      margin-top: 12px;
+    }
+
+    .btn-paypal:hover {
+      background: #005ea6;
+    }
+
+    .summary-box {
+      display: none;
+      margin-top: 22px;
+      background: var(--surface-soft);
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .summary-box.active {
+      display: block;
+    }
+
+    .step-tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .summary-text {
+      white-space: pre-wrap;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.92rem;
+      margin: 12px 0;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Bewerbungsstudio</span>
+      <h1>Individuelle Bewerbungsunterlagen ohne Stress</h1>
+      <p>
+        Wähle dein passendes Paket, fülle kurz das Formular aus und starte direkt im Anschluss die Zahlung über PayPal.
+      </p>
+    </header>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="package-top">
+          <h2 class="package-title">Anschreiben</h2>
+          <span class="price">20 €</span>
+        </div>
+        <p class="muted">Passgenau formuliert für deine Wunschstelle.</p>
+        <ul>
+          <li>Individuelles Anschreiben auf Basis deiner Angaben</li>
+          <li>Klare Struktur und sauberer Ton</li>
+          <li>Ideal für Jobs, Ausbildung oder Praktikum</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <div class="package-top">
+          <h2 class="package-title">Gesamtpaket</h2>
+          <span class="price">25 €</span>
+        </div>
+        <p class="muted">Anschreiben plus kompletter Lebenslauf.</p>
+        <ul>
+          <li>Individuelles Anschreiben inklusive</li>
+          <li>Strukturierter Lebenslauf (Schule, Ausbildung &amp; Beruf)</li>
+          <li>Einheitliches, modernes Gesamtbild</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2 style="margin-top: 0;">Anfrage ausfüllen</h2>
+      <p class="muted">
+        Nach dem Absenden bereiten wir deine Anfrage für <strong>bewerbungsstudio-team@gmx.de</strong> vor und schalten den direkten PayPal-Button frei.
+      </p>
+
+      <form id="bewerbungForm">
+        <div class="form-group">
+          <label for="paket">Paket auswählen *</label>
+          <select id="paket" name="paket" required>
+            <option value="Anschreiben (20 €)|20EUR">Anschreiben – 20 €</option>
+            <option value="Gesamtpaket inkl. Lebenslauf/Schule/Beruf (25 €)|25EUR" selected>Gesamtpaket (Anschreiben + Lebenslauf) – 25 €</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="name">Dein Name *</label>
+          <input type="text" id="name" name="name" placeholder="Max Mustermann" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Deine E-Mail-Adresse (für Rückfragen &amp; fertige Unterlagen) *</label>
+          <input type="email" id="email" name="email" placeholder="deine@adresse.de" required />
+        </div>
+
+        <div class="form-group">
+          <label for="stelle">Wunschstelle / Branche / Ausbildung *</label>
+          <input type="text" id="stelle" name="stelle" placeholder="z. B. Lagerlogistik, Kaufmann/-frau, Pflegehelfer/in" required />
+        </div>
+
+        <div class="form-group">
+          <label for="infos">Angaben zu Schule, Berufserfahrung, Stärken &amp; Besonderheiten *</label>
+          <textarea id="infos" name="infos" placeholder="Schreibe hier kurz deine Stationen, Besonderheiten oder Wünsche rein..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Anfrage vorbereiten &amp; weiter zu Schritt 2</button>
+      </form>
+
+      <div id="resultBox" class="summary-box" aria-live="polite">
+        <span class="step-tag">Schritt 1 von 2: Anfrage an bewerbungsstudio-team@gmx.de</span>
+        <p style="margin: 6px 0 8px;">
+          Sende die vorbereiteten Angaben an <strong>bewerbungsstudio-team@gmx.de</strong> (oder kopiere sie bei Bedarf):
+        </p>
+        <div id="summaryText" class="summary-text"></div>
+        <a id="mailtoLink" class="btn btn-primary" href="#">E-Mail-Programm mit Angaben öffnen</a>
+
+        <hr style="border: none; border-top: 1px solid var(--border); margin: 20px 0;" />
+
+        <span class="step-tag">Schritt 2 von 2: Zahlung über PayPal</span>
+        <p id="paypalHint" style="margin: 6px 0 4px;">
+          Nach dem Absenden der Anfrage kannst du hier direkt mit dem passenden Betrag zu PayPal wechseln:
+        </p>
+        <a
+          id="paypalLink"
+          class="btn btn-paypal"
+          href="https://www.paypal.me/bewerbungsstudio/25EUR"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Jetzt über PayPal bezahlen (25 €)
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      Bewerbungsstudio · Kontakt: bewerbungsstudio-team@gmx.de
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById("bewerbungForm");
+    const resultBox = document.getElementById("resultBox");
+    const summaryText = document.getElementById("summaryText");
+    const mailtoLink = document.getElementById("mailtoLink");
+    const paypalLink = document.getElementById("paypalLink");
+    const paypalHint = document.getElementById("paypalHint");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const paketRaw = document.getElementById("paket").value;
+      const [paketLabel, amountCode] = paketRaw.split("|");
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const stelle = document.getElementById("stelle").value.trim();
+      const infos = document.getElementById("infos").value.trim();
+
+      const euroAmount = amountCode === "20EUR" ? "20 €" : "25 €";
+
+      const messageBody = [
+        "Neue Bewerbungsstudio-Anfrage",
+        "-------------------------------",
+        "Paket: " + paketLabel,
+        "Name: " + name,
+        "E-Mail: " + email,
+        "Wunschstelle: " + stelle,
+        "",
+        "Angaben zu Schule / Beruf / Infos:",
+        infos
+      ].join("\n");
+
+      summaryText.textContent = messageBody;
+
+      const subject = encodeURIComponent("Anfrage Bewerbungsstudio – " + paketLabel + " – " + name);
+      const body = encodeURIComponent(messageBody);
+      mailtoLink.href = "mailto:bewerbungsstudio-team@gmx.de?subject=" + subject + "&body=" + body;
+
+      paypalLink.href = "https://www.paypal.me/bewerbungsstudio/" + amountCode;
+      paypalLink.textContent = "Jetzt über PayPal bezahlen (" + euroAmount + ")";
+      paypalHint.textContent = "Ausgewähltes Paket: " + paketLabel + " – Weiterleitung an PayPal.me mit " + euroAmount + ".";
+
+      resultBox.classList.add("active");
+      resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  </script>
+</body>
+</html>
