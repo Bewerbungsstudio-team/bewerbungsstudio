@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bewerbungsstudio – Bewerbung, Lebenslauf &amp; Anschreiben</title>
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent: #0d9488;
+      --border: #e2e8f0;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #e0f2fe 0%, var(--bg) 45%, #e6fffa 100%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0f766
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 22px 0 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: #0f172a;
+    }
+
+    .field-block.hidden {
+      display: none;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 11px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-paypal {
+      background: #0070ba;
+      color: #ffffff;
+      margin-top: 12px;
+    }
+
+    .btn-paypal:hover {
+      background: #005ea6;
+    }
+
+    .summary-box {
+      display: none;
+      margin-top: 24px;
+      background: var(--surface-soft);
+      border: 1.5px solid #93c5fd;
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .summary-box.active {
+      display: block;
+    }
+
+    .step-tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .summary-text {
+      white-space: pre-wrap;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      font-size: 0.92rem;
+      margin: 12px 0;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 30px;
+    <section id="formularBereich" class="card">
+      <h2 style="margin-top: 0;">Angaben ausfüllen</h2>
+      <p class="muted">
+        Je nach Paket blenden wir die passenden Felder ein. Nach dem Absenden bereiten wir deine Anfrage für <strong>bewerbungsstudio-team@gmx.de</strong> vor und schalten den PayPal-Button mit dem passenden Betrag frei.
+      </p>
+
+      <form id="bewerbungForm">
+        <div class="form-group">
+          <label for="paket">Gewähltes Paket *</label>
+          <select id="paket" name="paket" required>
+            <option value="Bewerbung (15 €)|15EUR">Bewerbung – 15 €</option>
+            <option value="Lebenslauf und Bewerbung (20 €)|20EUR" selected>Lebenslauf und Bewerbung – 20 €</option>
+            <option value="Lebenslauf, Bewerbung und Anschreiben (25 €)|25EUR">Lebenslauf, Bewerbung und Anschreiben – 25 €</option>
+          </select>
+        </div>
+
+        <div class="section-subtitle">1. Persönliche Daten &amp; Wunschstelle</div>
+
+        <div class="form-group">
+          <label for="name">Vor- und Nachname *</label>
+          <input type="text" id="name" name="name" placeholder="Max Mustermann" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Deine E-Mail-Adresse (für Rückfragen &amp; fertige Unterlagen) *</label>
+          <input type="email" id="email" name="email" placeholder="deine@adresse.de" required />
+        </div>
+
+        <div class="form-group">
+          <label for="stelle">Wunschstelle / Branche / Ausbildung *</label>
+          <input type="text" id="stelle" name="stelle" placeholder="z. B. Lager/Logistik, Produktion, Verwaltung, Verkauf" required />
+        </div>
+
+        <div id="bewerbungBlock" class="field-block">
+          <div class="section-subtitle">2. Angaben für die Bewerbung</div>
+          <div class="form-group">
+            <label for="bewerbungInfos">Was soll in deiner Bewerbung stehen? *</label>
+            <textarea id="bewerbungInfos" name="bewerbungInfos" placeholder="z. B. Warum passt du zur Stelle, bisherige Erfahrungen, Zuverlässigkeit, Starttermin..." required></textarea>
+          </div>
+        </div>
+
+        <div id="lebenslaufBlock" class="field-block">
+          <div class="section-subtitle">3. Angaben für den Lebenslauf</div>
+
+          <div class="form-group">
+            <label for="schule">Schulbildung &amp; Abschlüsse</label>
+            <textarea id="schule" name="schule" placeholder="z. B. Schulabschluss, Schule, Zeitraum..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="beruf">Berufserfahrung, Ausbildung &amp; Stationen</label>
+            <textarea id="beruf" name="beruf" placeholder
