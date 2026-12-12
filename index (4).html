@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bewerbungsstudio – Bewerbungsunterlagen in 24 Stunden</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --accent: #0f766e;
+      --paypal: #0070ba;
+      --paypal-hover: #005ea6;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 4px 6px;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 0.96rem;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover { background: var(--primary-hover); }
+
+    .btn-paypal {
+      background: var(--paypal);
+      color: #fff;
+    }
+
+    .btn-paypal:hover { background: var(--paypal-hover); }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 0.86rem;
+      color: #fff !important;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 48px 0 36px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 670px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-trust {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+
+    section { padding: 32px 0; }
+
+    h2 {
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .price-card {
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--primary);
+    }
+
+    .price-tag {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 10px 0 6px;
+    }
+
+    .price-tag span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 14px 0 22px;
+    }
+
+    .checklist li {
+      padding: 5px 0;
+      color: var(--text);
+    }
+
+    .checklist li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .toggle-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .sample-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      white-space: pre-line;
+      font-size: 0.94rem;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .hint {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .cv-extra {
+      background: var(--surface-soft);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .cv-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+
+    .status-box {
+      display: none;
+      margin-top: 14px;
+      padding: 18px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.95rem;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    footer {
+      margin-top: 44px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">Bewerbungsstudio</div>
+      <nav class="nav-links">
+        <a href="#ablauf">Ablauf</a>
+        <a href="#beispiel">Beispiele</a>
+        <a href="#paket">Preise</a>
+        <a href="#anfrage" class="btn btn-sm">Anfragen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">In der Regel innerhalb von 24 Stunden</span>
+        <h1>Saubere Bewerbungsunterlagen ohne Kopfzerbrechen.</h1>
+        <p>
+          Du schickst uns deine Stichpunkte und die Stellenanzeige direkt hier im Formular –
+          wir formulieren ein stimmiges Anschreiben und auf Wunsch auch einen sauber gegliederten
+          Lebenslauf mit persönlichem Feinschliff.
+        </p>
+        <a href="#anfrage" class="btn">Jetzt direkt ausfüllen</a>
+        <div class="hero-trust">
+          <span>✓ Anschreiben ab 20 €</span>
+          <span>✓ Komplett mit Lebenslauf für 25 €</span>
+          <span>✓ Unkompliziert per PayPal</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="ablauf">
+      <div class="container">
+        <h2>So läuft es ab</h2>
+        <p class="section-sub">Einfach, direkt und ohne unnötige Umwege.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>Paket & Stichpunkte eintragen</h3>
+            <p class="section-sub" style="margin-bottom:0;">
+              Wähle Anschreiben (20 €) oder Anschreiben + Lebenslauf (25 €) und fülle deine Stichpunkte aus.
+            </p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3>Anfrage senden & PayPal öffnen</h3>
+            <p class="section-sub" style="margin-bottom:0;">
+              Schicke deine Anfrage per E-Mail ab und zahle den Betrag direkt bequem über PayPal.
+            </p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3>Fertig in 24 Stunden</h3>
+            <p class="section-sub" style="margin-bottom:0;">
+              Du bekommst deine Entwürfe per E-Mail zurück – bereit zum Prüfen, Anpassen und Abschicken.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="beispiel">
+      <div class="container">
+        <h2>Vorher vs. Nachher</h2>
+        <p class="section-sub">Wie aus losen Stichpunkten Anschreiben und Lebenslauf-Struktur werden.</p>
+        <div class="card">
+          <div class="toggle-bar">
+            <button type="button" class="tab-btn active" id="btnBefore" onclick="showExample('before')">Vorher (Stichpunkte)</button>
+            <button type="button" class="tab-btn" id="btnAnschreiben" onclick="showExample('anschreiben')">Nachher: Anschreiben</button>
+            <button type="button" class="tab-btn" id="btnLebenslauf" onclick="showExample('lebenslauf')">Nachher: Lebenslauf</button>
+          </div>
+          <div id="exampleBox" class="sample-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="paket">
+      <div class="container">
+        <h2>Pakete & Preise</h2>
+        <p class="section-sub">Klarer Festpreis – Zahlung bequem über PayPal.</p>
+        <div class="grid-2">
+          <div class="card price-card">
+            <div>
+              <span class="badge">Normalpaket</span>
+              <h3>Anschreiben</h3>
+              <div class="price-tag">20 € <span>Festpreis</span></div>
+              <p class="section-sub" style="margin-bottom:8px;">Ideal, wenn dein Lebenslauf schon steht.</p>
+              <ul class="checklist">
+                <li>Individuelles Anschreiben passend zur Wunschstelle</li>
+                <li>Abgestimmt auf deinen gewünschten Tonfall</li>
+                <li>Zahlung per PayPal · Lieferung in der Regel in 24 h</li>
+              </ul>
+            </div>
+            <a href="#anfrage" class="btn" style="width:100%; text-align:center;" onclick="selectPaket('Anschreiben (20 €)')">Anschreiben für 20 € anfragen</a>
+          </div>
+
+          <div class="card price-card featured">
+            <div>
+              <span class="badge">Gesamtpaket</span>
+              <h3>Anschreiben + Lebenslauf</h3>
+              <div class="price-tag">25 € <span>Festpreis</span></div>
+              <p class="section-sub" style="margin-bottom:8px;">Alles aus einer Hand – klar strukturiert.</p>
+              <ul class="checklist">
+                <li>Individuelles Anschreiben passend zur Wunschstelle</li>
+                <li>Sauber gegliederter Lebenslauf-Entwurf (Beruf &amp; Schule)</li>
+                <li>Sinnvolle Einordnung von Stationen oder Wechsel</li>
+                <li>Zahlung per PayPal · Lieferung in der Regel in 24 h</li>
+              </ul>
+            </div>
+            <a href="#anfrage" class="btn" style="width:100%; text-align:center;" onclick="selectPaket('Anschreiben + Lebenslauf (25 €)')">Gesamtpaket für 25 € anfragen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="anfrage">
+      <div class="container">
+        <h2>Direkt-Formular für deine Bewerbung</h2>
+        <p class="section-sub">Nach dem Absenden kannst du direkt deine E-Mail öffnen und zu PayPal weitergehen.</p>
+        <div class="card">
+          <form id="bewerbungForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div>
+                <label for="name">Dein Name *</label>
+                <input id="name" name="name" type="text" required placeholder="z. B. Alex Schledeviz" />
+              </div>
+              <div>
+                <label for="email">Deine E-Mail-Adresse (für den Entwurf) *</label>
+                <input id="email" name="email" type="email" required placeholder="name@beispiel.de" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="umfang">Paket auswählen *</label>
+                <select id="umfang" name="umfang" onchange="toggleCvFields()">
+                  <option value="Anschreiben + Lebenslauf (25 €)" selected>Gesamtpaket: Anschreiben + Lebenslauf (25 €)</option>
+                  <option value="Anschreiben (20 €)">Normalpaket: Nur Anschreiben (20 €)</option>
+                </select>
+              </div>
+              <div>
+                <label for="job">Wunschstelle / Branche *</label>
+                <input id="job" name="job" type="text" required placeholder="z. B. Teamleiter / Fachkraft / Schichtbetrieb" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="tonfall">Gewünschter Tonfall</label>
+                <select id="tonfall" name="tonfall">
+                  <option value="Klar, modern & professionell">Klar, modern &amp; professionell</option>
+                  <option value="Bodenständig & direkt">Bodenständig &amp; direkt</option>
+                  <option value="Klassisch & sachlich">Klassisch &amp; sachlich</option>
+                </select>
+              </div>
+              <div>
+                <label for="verfuegbar">Verfügbarkeit / Starttermin</label>
+                <input id="verfuegbar" name="verfuegbar" type="text" placeholder="z. B. in 3 Monaten / ab nächstem Monat" />
+              </div>
+            </div>
+
+            <div>
+              <label for="stationen">Infos fürs Anschreiben &amp; Stellenanzeige <span class="hint">(Stichpunkte reichen völlig)</span> *</label>
+              <textarea id="stationen" name="stationen" required placeholder="z. B. Jahrelange Erfahrung als Maschinenanlagenführer und Schichtleiter, Überblick über Abläufe und Verfahren, Organisation..."></textarea>
+            </div>
+
+            <div id="cvFields" class="cv-extra">
+              <div class="cv-title">Zusätzliche Angaben für den Lebenslauf (Gesamtpaket 25 €)</div>
+              <div>
+                <label for="berufsweg">Berufliche Stationen &amp; Tätigkeiten <span class="hint">(wo gearbeitet, Zeitraum, Aufgaben)</span> *</label>
+                <textarea id="berufsweg" name="berufsweg" placeholder="z. B. 2019–heute: Schichtleiter / Anlagenführer bei Firma X (Abläufe, Team, Anlagen); davor: Firma Y..."></textarea>
+              </div>
+              <div>
+                <label for="schulbildung">Schulische Laufbahn &amp; Ausbildung / Weiterbildungen <span class="hint">(Schule, Abschluss, Lehre, Kurse)</span> *</label>
+                <textarea id="schulbildung" name="schulbildung" placeholder="z. B. Ausbildung zum ... (Abschluss Jahr), Realschulabschluss / Hauptschulabschluss, relevante Lehrgänge / Scheine..."></textarea>
+              </div>
+            </div>
+
+            <div>
+              <label for="staerken">Weitere Stärken &amp; Besonderheiten <span class="hint">(optional)</span></label>
+              <textarea id="staerken" name="staerken" placeholder="Was fällt dir besonders leicht? Führerschein, Sprachkenntnisse oder sonstige Hinweise?"></textarea>
+            </div>
+
+            <button type="submit" class="btn">Anfrage &amp; PayPal-Schritte anzeigen</button>
+
+            <div id="statusBox" class="status-box"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>Bewerbungsstudio</strong><br />
+        Kontakt: bewerbungsstudio-team@gmx.de<br />
+        Text- und Unterlagen-Entwürfe zur eigenen Verwendung (keine Rechts- oder Karriereberatung im Sinne des RDG).
+      </div>
+      <div>
+        <strong>Bewerbungsstudio</strong><br />
+        Alex Schledeviz · 24-Stunden-Service
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STUDIO_EMAIL = "bewerbungsstudio-team@gmx.de";
+    const PAYPAL_BASE_URL = "https://www.paypal.me/bewerbungsstudio";
+
+    const examples = {
+      before:
+`Stichpunkte vom Kunden:
+- Wunschstelle: Teamleiter / Schichtbetrieb
+- jahrelange Erfahrung als Maschinenanlagenführer und Schichtleiter
+- Überblick über Abläufe und Verfahren, gute Organisation
+- verfügbar nach 3 Monaten
+- für Lebenslauf: Stationen + Schule/Ausbildung mit Zeiträumen`,
+      anschreiben:
+`Sehr geehrte Damen und Herren,
+
+mit großem Interesse bewerbe ich mich auf die Position als Teamleiter. Durch meine langjährige praktische Erfahrung als Maschinenanlagenführer und Schichtleiter bin ich es gewohnt, Abläufe zuverlässig zu steuern, Verantwortung zu übernehmen und mein Team sicher durch den Arbeitsalltag zu führen.
+
+Zu meinen besonderen Stärken zählen eine strukturierte Arbeitsweise, ein sicherer Überblick über laufende Prozesse und Verfahren sowie eine saubere Organisation. Auch in anspruchsvollen Situationen behalte ich Ruhe, behalte das Gesamtbild im Blick und sorge für verlässliche Absprachen im Team.
+
+Eine neue Aufgabe ist für mich nach einer Vorlaufzeit von drei Monaten möglich. Über die Gelegenheit, mich und meine Arbeitsweise in einem persönlichen Gespräch vorzustellen, freue ich mich sehr.
+
+Mit freundlichen Grüßen
+[Name]`,
+      lebenslauf:
+`LEBENSLAUF (Struktur-Entwurf)
+
+Persönliches & Verfügbarkeit
+• Name: [Name] | E-Mail: [E-Mail]
+• Verfügbarkeit: In 3 Monaten
+
+Berufserfahrung
+• Schichtleiter & Maschinenanlagenführer [Zeitraum]
+  – Steuerung und Überwachung von Anlagen und Produktionsabläufen
+  – Koordination von Schichten, Abläufen und Team-Absprachen
+  – Überblick über Prozesse, Verfahren und Organisation
+
+Schulische Laufbahn & Ausbildung
+• Berufsausbildung / Weiterbildungen [Zeitraum / Abschluss]
+• Schulbildung / Schulabschluss [Schule / Jahr]
+
+Kenntnisse & Stärken
+• Organisation, Prozessüberblick, Team-Koordination, Zuverlässigkeit`
+    };
+
+    function showExample(type) {
+      const box = document.getElementById("exampleBox");
+      box.textContent = examples[type];
+      document.getElementById("btnBefore").classList.toggle("active", type === "before");
+      document.getElementById("btnAnschreiben").classList.toggle("active", type === "anschreiben");
+      document.getElementById("btnLebenslauf").classList.toggle("active", type === "lebenslauf");
+    }
+
+    function toggleCvFields() {
+      const paket = document.getElementById("umfang").value;
+      const isGesamt = paket.includes("25 €");
+      const cvBox = document.getElementById("cvFields");
+      const berufsweg = document.getElementById("berufsweg");
+      const schulbildung = document.getElementById("schulbildung");
+
+      cvBox.style.display = isGesamt ? "grid" : "none";
+      berufsweg.required = isGesamt;
+      schulbildung.required = isGesamt;
+    }
+
+    function selectPaket(wert) {
+      const select = document.getElementById("umfang");
+      select.value = wert;
+      toggleCvFields();
+    }
+
+    function getPaypalLink(paket) {
+      const betrag = paket.includes("25 €") ? "25EUR" : "20EUR";
+      const cleanBase = PAYPAL_BASE_URL.replace(/\/+$/, "");
+      return `${cleanBase}/${betrag}`;
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      const data = new FormData(event.target);
+      const paket = data.get("umfang") || "";
+      const isGesamt = paket.includes("25 €");
+      const betragText = isGesamt ? "25 €" : "20 €";
+      const paypalUrl = getPaypalLink(paket);
+
+      const subject = encodeURIComponent("Bewerbungsstudio Anfrage (" + paket + "): " + (data.get("job") || "Unterlagen"));
+
+      let cvBlock = "";
+      if (isGesamt) {
+        cvBlock =
+`
+Berufliche Stationen & Tätigkeiten:
+${data.get("berufsweg") || "-"}
+
+` +
+`Schulische Laufbahn & Ausbildung / Weiterbildungen:
+${data.get("schulbildung") || "-"}
+`;
+      }
+
+      const bodyText =
+`Neue Anfrage über das Bewerbungsstudio:
+
+Paket: ${paket}
+Name: ${data.get("name")}
+E-Mail des Kunden: ${data.get("email")}
+Wunschstelle / Branche: ${data.get("job")}
+Tonfall: ${data.get("tonfall")}
+Verfügbarkeit: ${data.get("verfuegbar") || "-"}
+
+Infos fürs Anschreiben & Stellenanzeige:
+${data.get("stationen")}
+${cvBlock}
+Weitere Stärken & Besonderheiten:
+${data.get("staerken") || "-"}`;
+
+      const mailtoHref = `mailto:${STUDIO_EMAIL}?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+
+      const statusBox = document.getElementById("statusBox");
+      statusBox.style.display = "block";
+      statusBox.innerHTML =
+        `<strong>Fast geschafft (${paket} – Betrag: ${betragText}):</strong><br />` +
+        `1. Schicke zuerst deine Anfrage per E-Mail an <strong>${STUDIO_EMAIL}</strong>.<br />` +
+        `2. Öffne danach <strong>PayPal</strong> und sende <strong>${betragText}</strong> (am besten mit Namen im Verwendungszweck).` +
+        `<div class="action-row">` +
+          `<a class="btn btn-sm" href="${mailtoHref}">1. Anfrage per E-Mail senden</a>` +
+          `<a class="btn btn-paypal btn-sm" href="${paypalUrl}" target="_blank" rel="noopener noreferrer">2. Weiter zu PayPal (${betragText})</a>` +
+        `</div>`;
+    }
+
+    showExample("before");
+    toggleCvFields();
+  </script>
+</body>
+</html>
